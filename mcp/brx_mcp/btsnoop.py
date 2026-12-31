@@ -52,7 +52,7 @@ def parse_btsnoop(path: str | Path) -> list[dict[str, Any]]:
             f"keeping {len(packets)} complete record(s)", file=sys.stderr)
                     break
         offset += incl
-packets.append({"ts_us": ts, "flags": flags, "data": pkt,
+                packets.append({"ts_us": ts, "flags": flags, "data": pkt,
                         "datalink": datalink})
     return packets
 
