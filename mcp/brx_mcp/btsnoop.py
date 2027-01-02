@@ -42,7 +42,7 @@ def parse_btsnoop(path: str | Path) -> list[dict[str, Any]]:
                 f"{len(data) - offset} of 24 bytes; "
                 f"keeping {len(packets)} complete record(s)", file=sys.stderr)
             break
-            _orig, incl, flags, _drops, ts = struct.unpack(">IIIIq", data[offset:offset + 24])
+        _orig, incl, flags, _drops, ts = struct.unpack(">IIIIq", data[offset:offset + 24])
         offset += 24
         pkt = data[offset:offset + incl]
         if len(pkt) < incl:
@@ -50,9 +50,9 @@ def parse_btsnoop(path: str | Path) -> list[dict[str, Any]]:
             f"warning: truncated btsnoop record payload at offset {offset}: "
             f"{len(pkt)} of {incl} payload bytes; "
             f"keeping {len(packets)} complete record(s)", file=sys.stderr)
-                    break
-        offset += incl
-                packets.append({"ts_us": ts, "flags": flags, "data": pkt,
+                break
+    offset += incl
+        packets.append({"ts_us": ts, "flags": flags, "data": pkt,
                         "datalink": datalink})
     return packets
 
